@@ -56,7 +56,7 @@ maths-assistants/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/maths-assistants.git
+[git clone https://github.com/yourusername/maths-assistants.git](https://github.com/ASHUTOSH-KUMAR-RAO/Innvoative-maths-assistant.git)
 cd maths-assistants
 ```
 
