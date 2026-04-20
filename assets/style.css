@@ -1,0 +1,236 @@
+/* assets/style.css */
+/* Custom dark theme styling for Maths & Data Search Assistant */
+
+/* ─── Global App Theme ─────────────────────────────────────── */
+.stApp {
+    background: linear-gradient(135deg, #0a0a0f 0%, #0d1117 50%, #0a0f1a 100%);
+    color: #e2e8f0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* ─── Hide Default Streamlit Branding ──────────────────────── */
+#MainMenu, footer, header { visibility: hidden; }
+
+/* ─── App Header ───────────────────────────────────────────── */
+.app-header {
+    background: linear-gradient(90deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-bottom: 2px solid #7B68EE;
+    padding: 1.2rem 2rem;
+    border-radius: 0 0 16px 16px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.app-title {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #7B68EE, #00d4ff, #7B68EE);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+    margin: 0;
+}
+
+@keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+.app-subtitle {
+    color: #8892b0;
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+/* ─── Chat Messages ─────────────────────────────────────────── */
+.chat-message {
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    margin: 0.6rem 0;
+    animation: fadeIn 0.3s ease-in;
+    line-height: 1.6;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.chat-message.user {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 3px solid #7B68EE;
+    margin-left: 2rem;
+}
+
+.chat-message.assistant {
+    background: linear-gradient(135deg, #0d1117, #1a1a2e);
+    border-left: 3px solid #00d4ff;
+    margin-right: 2rem;
+}
+
+.message-role {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+.message-role.user      { color: #7B68EE; }
+.message-role.assistant { color: #00d4ff; }
+
+/* ─── Suggestion Chips ──────────────────────────────────────── */
+.suggestions-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.8rem 0;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.suggestion-chip {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid #7B68EE55;
+    color: #a0aec0;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.suggestion-chip:hover {
+    border-color: #7B68EE;
+    color: #e2e8f0;
+    background: linear-gradient(135deg, #7B68EE22, #00d4ff11);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(123, 104, 238, 0.2);
+}
+
+/* ─── Sidebar ───────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0d1117 0%, #1a1a2e 100%);
+    border-right: 1px solid #7B68EE33;
+}
+
+[data-testid="stSidebar"] .stMarkdown h3 {
+    color: #7B68EE;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* ─── Metric Cards ──────────────────────────────────────────── */
+.metric-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid #7B68EE33;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(123, 104, 238, 0.15);
+    border-color: #7B68EE;
+}
+
+.metric-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #7B68EE;
+}
+
+.metric-label {
+    font-size: 0.8rem;
+    color: #8892b0;
+    margin-top: 0.2rem;
+}
+
+/* ─── Source Citation Box ───────────────────────────────────── */
+.source-box {
+    background: #0d1117;
+    border: 1px solid #7B68EE33;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 0.82rem;
+    color: #8892b0;
+    margin-top: 0.5rem;
+}
+
+/* ─── File Upload Area ──────────────────────────────────────── */
+[data-testid="stFileUploader"] {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 2px dashed #7B68EE55;
+    border-radius: 12px;
+    transition: border-color 0.2s;
+}
+
+[data-testid="stFileUploader"]:hover {
+    border-color: #7B68EE;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────── */
+.stButton > button {
+    background: linear-gradient(135deg, #7B68EE, #5a50cc);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.2rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(135deg, #8f80ff, #7B68EE);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(123, 104, 238, 0.35);
+}
+
+/* ─── Input Box ─────────────────────────────────────────────── */
+.stTextInput > div > div > input,
+.stTextArea > div > div > textarea {
+    background: #1a1a2e;
+    border: 1px solid #7B68EE44;
+    color: #e2e8f0;
+    border-radius: 10px;
+    transition: border-color 0.2s;
+}
+
+.stTextInput > div > div > input:focus,
+.stTextArea > div > div > textarea:focus {
+    border-color: #7B68EE;
+    box-shadow: 0 0 0 2px rgba(123, 104, 238, 0.2);
+}
+
+/* ─── Tabs ──────────────────────────────────────────────────── */
+.stTabs [data-baseweb="tab-list"] {
+    background: #0d1117;
+    border-bottom: 2px solid #7B68EE33;
+    gap: 0.5rem;
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: #8892b0;
+    font-weight: 600;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.2s;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: #7B68EE !important;
+    border-bottom: 2px solid #7B68EE;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0d1117; }
+::-webkit-scrollbar-thumb {
+    background: #7B68EE55;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: #7B68EE; }
